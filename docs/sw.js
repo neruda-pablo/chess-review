@@ -1,4 +1,4 @@
-const CACHE='local-chess-review-v7';
+const CACHE='local-chess-review-v8';
 const FILES=['./','./index.html','./stockfish.js','./stockfish-19-lite-single.js','./stockfish-19-lite-single.wasm','./openings.json','./manifest.json','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>Promise.allSettled(FILES.map(f=>cache.add(f)))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
